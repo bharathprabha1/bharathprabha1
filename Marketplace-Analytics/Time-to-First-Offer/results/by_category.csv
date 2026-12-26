@@ -1,0 +1,9 @@
+country,category,tasks,offers,no_offer_tasks,no_offer_pct,mean_wait_minutes
+Canada,Cleaning,60,123,7,11.66667,71.75472
+Canada,Moving,40,73,9,22.50000,124.00000
+Canada,Repairs,40,56,13,32.50000,206.77778
+Canada,Tutoring,100,218,7,7.00000,45.58065
+India,Cleaning,40,64,4,10.00000,103.52778
+India,Moving,60,104,12,20.00000,101.56250
+India,Repairs,120,179,36,30.00000,181.04762
+India,Tutoring,20,36,1,5.00000,47.52632
