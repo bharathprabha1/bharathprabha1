@@ -64,7 +64,7 @@
       body:'<p>I built a storefront for everyday essentials in two versions. Both let visitors browse a catalogue and manage a cart. The checkout is a demonstration, with no real payments.</p>'+
         '<h3>Two ways to build the same shop</h3><p>The first version uses HTML, CSS, Bootstrap and JavaScript modules. The second uses React. Comparing them made it easier to see where shared component state helps, particularly when cart quantities change.</p>'+
         '<div class="case-example"><h4>Explore the build</h4><div class="related">'+
-        ['React version','Design study','Engineering evidence'].map((title,i)=>'<a href="https://form-field-storefront.recentbeaver16.chatgpt.site/'+['react','design','evidence'][i]+'/" target="_blank" rel="noopener">'+title+'</a>').join('')+'</div></div>'
+        ['React version','Design study','Engineering evidence'].map((title,i)=>'<a href="https://bharathprabha1.github.io/form-field-storefront/'+['react','design','evidence'][i]+'/" target="_blank" rel="noopener">'+title+'</a>').join('')+'</div></div>'
     },
     recon:{
       name:'ReconLens',type:'AI / BACKEND · PYTHON',
