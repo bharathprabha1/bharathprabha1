@@ -81,14 +81,14 @@
     for(const entry of entries){
       if(!entry.isIntersecting)continue;
       const el=entry.target;reveal.unobserve(el);
-      if(!paused&&!motion.matches)el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.14,.66,.24,1)'})
+      if(!paused&&!motion.matches)el.animate([{opacity:.18,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.14,.66,.24,1)'})
     }
   },{threshold:.06});
-  document.querySelectorAll('article,.bio,.cv>div,footer h2,.section h2,.section-head').forEach(el=>reveal.observe(el));
+  document.querySelectorAll('.story,.instrument,.honour,.stop,footer h2,.milestones h2,.section-head').forEach(el=>reveal.observe(el));
   for(const el of document.querySelectorAll('article')){
     const cover=el.querySelector('.cover');
     el.addEventListener('pointermove',e=>{
-      if(paused||e.pointerType!=='mouse')return;
+      if(paused||e.pointerType!=='mouse'||el.closest('.focus-view'))return;
       const r=el.getBoundingClientRect();
       const y=(e.clientY-r.top)/r.height-.5,x=(e.clientX-r.left)/r.width-.5;
       cover.style.transform='perspective(850px) rotateX('+(-5*y)+'deg) rotateY('+(8*x)+'deg) translateY(-4px)';
@@ -98,7 +98,7 @@
   addEventListener('filter-projects',()=>{
     if(paused)return;
     document.querySelectorAll('article:not([hidden])').forEach((card,i)=>{
-      if(card.getBoundingClientRect().top<innerHeight)card.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:350,delay:i*60,fill:'backwards'})
+      if(!card.closest('.focus-view')&&card.getBoundingClientRect().top<innerHeight)card.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:350,delay:i*60,fill:'backwards'})
     });
   });
   const bar=byId('progress'),sections=[...document.querySelectorAll('nav a')].map(link=>[link,document.querySelector(link.hash)]);
@@ -114,5 +114,6 @@
     }
   }
   addEventListener('scroll',scrollProgress,{passive:true});
+  new ResizeObserver(scrollProgress).observe(document.body);
   addEventListener('resize',scrollProgress);scrollProgress();
 })();

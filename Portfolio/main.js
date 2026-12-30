@@ -145,6 +145,7 @@
     body.querySelectorAll('[data-mix]').forEach((el,i)=>el.setAttribute('aria-pressed',index===i));
     $('finding').textContent=index?'With each category weighted at 25%, India’s rate is 2.17 percentage points lower.':'With the original category mix, India’s rate is 7.08 percentage points higher.';
   }
+  let returnHash='';
   for(const btn of document.querySelectorAll('[data-open]')){
     btn.setAttribute('aria-haspopup','dialog');
     btn.onclick=()=>{
@@ -157,7 +158,7 @@
         '<div class="case-actions"><a class="btn primary" href="'+base+'" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>'+
         '<a class="btn" href="'+file+'" target="_blank" rel="noopener">'+project.link+'</a></div>';
       sample(key);
-      const live=btn.closest('article').querySelector('.visit');
+      const live=$('project-'+key).querySelector('.visit');
       if(live){
         const link=live.cloneNode(true);
         link.className='btn';
@@ -167,6 +168,7 @@
         body.querySelectorAll('[data-mix]').forEach((el,i)=>el.onclick=()=>displayMix(i));
         displayMix(0);
       }
+      returnHash=location.hash.startsWith('#project-')?'#work':location.hash;
       modal.showModal();modal.scrollTop=0;
       if(location.hash!=='#project-'+key) updateHash('#project-'+key);
     }
@@ -177,12 +179,14 @@
     if(!location.hash.startsWith('#project-')||!Object.hasOwn(work,key))return;
     const card=$('project-'+key);
     if(card.hidden)document.querySelector('[data-filter="all"]').click();
+    document.querySelectorAll('article').forEach(item=>item.classList.toggle('selected',item===card));
+    window.dispatchEvent(new CustomEvent('focus-project',{detail:key}));
     if(!modal.open)card.querySelector('[data-open]').click();
   }
   openFromURL();
   window.addEventListener('hashchange',openFromURL);
   modal.addEventListener('close',()=>{
-    if(location.hash.startsWith('#project-'))updateHash('#work');
+    if(location.hash.startsWith('#project-'))updateHash(returnHash||location.pathname+location.search);
   });
   $('close').onclick=()=>modal.close();
   modal.addEventListener('click',e=>{
@@ -195,11 +199,12 @@
     try{
       await navigator.clipboard.writeText($('email').textContent);
       status.textContent='Email copied';
+      $('copyEmail').querySelector('use').setAttribute('href','#check');
     }catch(error){
       const range=document.createRange();range.selectNodeContents($('email'));
       const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
       status.textContent='Address selected. Use Copy to save it.';
     }
-    clearTimeout(clearMessage);clearMessage=setTimeout(()=>{status.textContent=''},3500);
+    clearTimeout(clearMessage);clearMessage=setTimeout(()=>{status.textContent='';$('copyEmail').querySelector('use').setAttribute('href','#copy')},2700);
   };
 })();

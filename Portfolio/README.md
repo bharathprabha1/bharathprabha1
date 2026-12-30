@@ -23,9 +23,9 @@ Final-year AI and Data Science student at VVIT. I build local AI tools, backend 
 
 Download the files in this folder and open `index.html` in a modern browser. The portfolio runs locally without a build step. To serve it over HTTP, run `python -m http.server 8000` from this folder and open [localhost](http://localhost:8000/).
 
-Use the filters to focus on a field or show only projects with hosted demos. Open a project to read the technical notes and explore the examples. The examples use local sample data and require no accounts or live databases.
+Browse the animated showcase or switch to Grid view for all ten projects. Swipe across the showcase on a phone, or focus a project selector and use the arrow keys to move. Picking a project pauses the slideshow. Use the filters to focus on a field or show only projects with hosted demos. Open a project to read the technical notes and explore the examples. The examples use local sample data and require no accounts or live databases.
 
-The sun and moon buttons switch themes. The button beside the skills strip pauses animation. The website respects reduced-motion preferences. Use the keyboard or drag to rotate the particle sculpture in About.
+The sun and moon buttons switch themes. The button beside the skills strip pauses animation. The website respects reduced-motion preferences. Switch between AI & retrieval, Backend and Data & web to see the particle sculpture change shape and find a related project. Drag the sculpture or use the arrow keys to rotate it. The experience timeline includes a direct link to the EduAIthon project.
 
 ## Credits
 

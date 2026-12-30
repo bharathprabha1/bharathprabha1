@@ -80,30 +80,30 @@
     }
   }
   canvasArt('field',field,false);
-  canvasArt('wave',g=>{
+  function neural(g,time){
     const rand=seeded(287);
     halo(g,445,174,209,['#9845fbcc','#7c4bf64a','#5527f500']);
     g.globalCompositeOperation='lighter';
     const ink=stops(g.createLinearGradient(0,0,600,0),['#602fd6','#a138ff','#3968ff','#23bbff']);
     for(let i=0;i<74;i++){
-      const t=i/73;g.lineWidth=.7;g.strokeStyle=ink;g.globalAlpha=.12+.19*t;
+      const t=i/73;const drift=sin(time*1.45+t*3)*20;g.lineWidth=.7;g.strokeStyle=ink;g.globalAlpha=.12+.19*t;
       g.beginPath();g.moveTo(-20,144+t*20);
-      g.bezierCurveTo(73,325-t*205,125,13+t*277,220,164+t*30);
+      g.bezierCurveTo(73,325-t*205,125,13+t*277,220,164+t*30+drift);
       g.bezierCurveTo(292,296-t*168,361,159,445,182);
       g.bezierCurveTo(530,176-t*39,555,242,622,98+t*128);g.stroke();
     }
-    g.save();g.translate(445,165);g.rotate(-.42);
-    for(let i=0;i<138;i++){
-      const u=(i/137-.5)*Math.PI;
-      const r=cos(u)*(109+7*sin(u*10));
-      const m=135*cos(u)+7;
+    g.save();g.translate(445,165);g.rotate(-.42+.105*sin(time*.86));
+    for(let i=0;i<103;i++){
+      const u=(i/102-.5)*Math.PI;
+      const r=cos(u)*(109+7*sin(u*10+time));
+      const m=123*cos(u)+7;
       g.fillStyle=i%4?'#7377ea':'#c5adff';
       g.globalAlpha=.22+rand()*.58;
       for(let j=0;j<m;j++){
         const v=(j+i*.3)/m*tau;
-        const variation=(1+.17*cos(v*3+4*u)+.06*sin(u*8-v*2));
+        const variation=(1+.17*cos(v*3+4*u+time*1.26)+.06*sin(u*8-v*2+time));
         const x=r*cos(v)*variation+7*cos(u*9)+rand();
-        const y=128*sin(u)+17*cos(u)*cos(v*4+7*u)+rand();
+        const y=128*sin(u)+17*cos(u)*cos(v*4+7*u-time)+rand();
         const k=.45+1.04*(.5+.5*sin(v))+.6*rand();
         g.fillRect(x,y,k,k);
       }
@@ -113,7 +113,8 @@
       g.globalAlpha=rand()*.65;g.fillStyle='#947bff';
       g.fillRect(225+rand()*366,rand()*324,rand()*2,rand()*2);
     }
-  },true);
+  }
+  window.drawNeuralArt=neural;
   canvasArt('currents',g=>{
     g.globalCompositeOperation='screen';
     halo(g,380,215,265,['#12a27e91','#00826e20','#00dab200']);

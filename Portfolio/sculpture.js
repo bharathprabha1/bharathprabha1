@@ -17,7 +17,7 @@
   function spine(t){
     return [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.28*sin(3*t)];
   }
-  const N=420, M=58, count=N*M, points=new Float32Array(count*4), xy=new Float32Array(count*3);
+  const N=innerWidth<700?184:286, M=46, count=N*M, points=new Float32Array(count*4), xy=new Float32Array(count*3);
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){
     const t=tau*(i+random()*.56)/N;
     const [x,y,z]=spine(t),[a,b,c]=spine(t+.0005);
@@ -33,10 +33,29 @@
     points[k+2]=z+r*sin(s)*(dx*uy-dy*ux);
     points[k+3]=extra>0?.5+random()*.5:.85+random()*.53+.08*cos(s*6);
   }
-  const inks=Array.from({length:48},(_,k)=>{
-    const z=k/47;
-    return 'rgba('+Math.round(105-68*z+54*sin(PI*z))+','+Math.round(85-50*z)+','+Math.round(240+13*cos(z*3))+','+(.3+z*.69)+')';
-  });
+  // Parametric surfaces for the three skill groups. Keep corresponding points
+  // close together so the shape can change without tearing the strands.
+  const surfaces=[points,new Float32Array(points.length),new Float32Array(points.length)];
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+    const a=tau*i/N,k=4*(j*N+i),v=j/(M-1),u=i/N;
+    const band=Math.floor(j/15.34),h=(j%15.34)/15.34;
+    const r=2.72+.22*Math.sin(Math.PI*h)+.052*Math.cos(11*a);
+    surfaces[1].set([r*cos(a),-2.1+band*2.1+h*1.17-.55,r*sin(a),.89+random()*.65],k);
+    const x=(u-.5)*6.6,z=(v-.5)*6.5;
+    surfaces[2].set([x,1.27*sin(x*1.34+.55*z)+.7*cos(z*1.62)-.23*x,z,.9+random()*.52],k);
+  }
+  let shape=0,from=points.slice(),transition=0,nowShape=0;
+  const currentPoints=points.slice();
+  function colors(index){
+    const sets=[[258,197],[206,164],[282,326]];
+    return Array.from({length:48},(_,k)=>{
+      const z=k/47;
+      const dark=document.documentElement.dataset.theme!=='light';
+      const hue=sets[index][0]*(1-z)+sets[index][1]*z;
+      return 'hsla('+hue+',96%,'+((dark?48:27)+(dark?40:28)*z)+'%,'+(.21+.79*z)+')'
+    })
+  }
+  let inks=colors(0);
   const sprites=Array.from({length:4},(_,i)=>{
     let s=document.createElement("canvas");s.width=s.height=12;
     const g=s.getContext('2d');g.fillStyle=['#5036dc','#7261ff','#b2a2ff','#8879f3'][i];
@@ -47,27 +66,36 @@
   function draw(){
     if(!w||!h)return;
     ctx.clearRect(0,0,w,h);
-    const u=yaw-.22+.21*sin(phase*.74),v=pitch+.17+.17*cos(phase*.83);
-    const a=cos(u),b=sin(u),c=cos(v),d=sin(v),e=cos(-.41+phase*.19),f=sin(-.41+phase*.19);
+    if(transition){
+      const step=Math.min(1,(performance.now()-transition)/940);
+      const p=step*step*(3-2*step);
+      for(let i=0;i<currentPoints.length;i++)currentPoints[i]=from[i]*(1-p)+surfaces[shape][i]*p;
+      nowShape=p;
+      if(step===1)transition=0;
+    }
+    const u=yaw-.22+.38*sin(phase*.86),v=pitch+(shape===0?.17:shape===1?.32:.53)+.15*cos(phase*.83);
+    const a=cos(u),b=sin(u),c=cos(v),d=sin(v),e=cos(shape===0?-.41+phase*.25:.1*sin(phase*.65)),f=sin(shape===0?-.41+phase*.25:.1*sin(phase*.65));
     let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
     for(let i=0,k=0;i<count;i++,k+=4){
-      let x=points[k],y=points[k+1],z=points[k+2];
+      let x=currentPoints[k],y=currentPoints[k+1],z=currentPoints[k+2];
+      if(shape===2)y+=.43*sin(phase*2+x*1.4+z)*nowShape;
+      if(shape===1)y+=.19*cos(phase*1.9+Math.round(y/2))*nowShape;
       const rx=x*a+z*b,rz=z*a-x*b,ry=y*c-rz*d;
       z=rz*c+y*d;
       const p=1/(1-.035*z);
       x=(rx*e-ry*f)*p;y=(rx*f+ry*e)*p;
       xy[3*i]=x;xy[3*i+1]=y;xy[3*i+2]=z;
-      if(points[k+3]>=1){xmin=Math.min(x,xmin);xmax=Math.max(x,xmax);ymin=Math.min(y,ymin);ymax=Math.max(y,ymax)}
+      if(currentPoints[k+3]>=1){xmin=Math.min(x,xmin);xmax=Math.max(x,xmax);ymin=Math.min(y,ymin);ymax=Math.max(y,ymax)}
     }
     const s=Math.min(w*.9/(xmax-xmin),h*.865/(ymax-ymin)),ox=(w-s*(xmin+xmax))/2,oy=h*.48-s*(ymin+ymax)/2;
-    const scale=Math.max(.68,Math.min(1.45,s/60));
+    const scale=Math.max(.68,Math.min(1.48,s/43));
     // Depth bins let the nearer strands occlude the back without sorting every frame.
     const bins=Array.from({length:48},()=>[]);
     for(let i=0;i<count;i++)bins[Math.max(0,Math.min(47,Math.floor(24+xy[3*i+2]*6.4)))].push(i);
     for(let j=0;j<48;j++){
       ctx.fillStyle=inks[j];ctx.beginPath();
       for(const i of bins[j]){
-        let x=ox+xy[i*3]*s,y=oy+xy[i*3+1]*s,r=points[4*i+3]*(.64+j*.0092)*scale;
+        let x=ox+xy[i*3]*s,y=oy+xy[i*3+1]*s,r=currentPoints[4*i+3]*(.64+j*.0092)*scale;
         ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,tau);
       }
       ctx.fill();
@@ -80,9 +108,9 @@
     ctx.globalAlpha=1;
   }
   function loop(t){
-    if(!visible||paused||document.hidden||drag){frame=0;last=0;return}
+    if(!visible||paused||document.hidden||drag||document.getElementById("details").open){frame=0;last=0;return}
     if(t-last>=40){
-      phase+=last?Math.min(90,t-last)*.00034:0;
+      phase+=last?Math.min(90,t-last)*.00076:0;
       last=t;draw();
     }
     frame=requestAnimationFrame(loop);
@@ -90,6 +118,7 @@
   function wake(){if(!frame&&visible&&!paused&&!document.hidden&&!drag)frame=requestAnimationFrame(loop)}
   function setPaused(value){
     paused=value;
+    if(paused&&transition){currentPoints.set(surfaces[shape]);transition=0;nowShape=1;draw()}
     const label=paused?'Play rotation':'Pause rotation';
     control.setAttribute('aria-label',label);control.title=label;
     control.querySelector('path').setAttribute('d',paused?'M6 4 15 10 6 16Z':'M7 5v10m6-10v10');
@@ -115,7 +144,17 @@
   new ResizeObserver(()=>{const size=fit(canvas);if(size){[w,h]=size;draw()}}).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(canvas);
   document.addEventListener('visibilitychange',wake);
+  document.getElementById('details').addEventListener('close',wake);
   window.addEventListener('page-motion',e=>setPaused(e.detail));
+  addEventListener('portfolio-theme',()=>{inks=colors(shape);draw()});
+  addEventListener('skill-shape',e=>{
+    if(shape===e.detail)return;
+    from.set(currentPoints);shape=e.detail;inks=colors(shape);
+    nowShape=1;
+    if(reduce.matches||paused){currentPoints.set(surfaces[shape]);transition=0}
+    else{transition=performance.now();nowShape=0}
+    draw();wake()
+  });
   setPaused(paused);
 
   function illustration(id,fn){

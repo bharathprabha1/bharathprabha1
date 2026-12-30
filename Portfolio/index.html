@@ -15,10 +15,22 @@
 <script defer src="sculpture.js"></script>
 <script defer src="main.js"></script>
 <script defer src="motion.js"></script>
+<link rel="stylesheet" href="sections.css">
+<script defer src="sections.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<symbol id="showcase" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M5 20.5h2m4 0h2m4 0h2"/></symbol>
+<symbol id="signal" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><path d="M2 8h20M4 6l8-4 8 4M5 11v6m7-6v6m7-6v6M2 21h20"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></symbol>
+<symbol id="grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M4 10c2-4 14-4 16 0s-1 6-8 6-11-2-8-6zm9-7c8 13-2 24-5 12C6 6 10 1 13 3z"/></symbol>
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
 <symbol id="python" viewBox="0 0 32 32" stroke="none"><path fill="#54acff" d="M15.8 1.6c-7.6 0-7.4 2.8-7.4 2.8v4.3H16v1H5.5C1.8 9.7 1 13 1 16.8c0 3.3 1.4 6.7 4.2 6.7h2.5v-3.4c0-3.1 2-5.1 5.1-5.1h7.4c2.1 0 3.6-1.8 3.6-3.9V5.6c0-3.3-3.7-4-8-4ZM12 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3Z" fill-rule="evenodd"/><path fill="#ffda57" transform="rotate(180 16 16)" d="M15.8 1.6c-7.6 0-7.4 2.8-7.4 2.8v4.3H16v1H5.5C1.8 9.7 1 13 1 16.8c0 3.3 1.4 6.7 4.2 6.7h2.5v-3.4c0-3.1 2-5.1 5.1-5.1h7.4c2.1 0 3.6-1.8 3.6-3.9V5.6c0-3.3-3.7-4-8-4ZM12 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3Z" fill-rule="evenodd"/></symbol>
 <symbol id="react" viewBox="0 0 32 32"><g stroke="#68e6ff" stroke-width="1.42"><ellipse cx="16" cy="16" rx="15" ry="5.5"/><ellipse cx="16" cy="16" rx="15" ry="5.5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="5.5" transform="rotate(-60 16 16)"/><circle cx="16" cy="16" r="2.15" fill="#68e6ff" stroke="none"/></g></symbol>
@@ -86,7 +98,7 @@
 </section>
 <div class="skills-bar"><div class="wrap belt"><div class="carousel"><div class="track"><div><span class="python"><svg><use href="#python"/></svg>Python</span><span class="react"><svg><use href="#react"/></svg>React</span><span class="db"><svg><use href="#db"/></svg>PostgreSQL</span><span class="bolt"><svg><use href="#bolt"/></svg>FastAPI</span><span class="node"><svg><use href="#node"/></svg>Node.js</span><span class="bars"><svg><use href="#bars"/></svg>pandas</span><span class="leaf"><svg><use href="#leaf"/></svg>MongoDB</span><span class="terminal"><svg><use href="#terminal"/></svg>JavaScript</span><span class="spark"><svg><use href="#spark"/></svg>Machine learning</span></div><div aria-hidden="true"><span class="python"><svg><use href="#python"/></svg>Python</span><span class="react"><svg><use href="#react"/></svg>React</span><span class="db"><svg><use href="#db"/></svg>PostgreSQL</span><span class="bolt"><svg><use href="#bolt"/></svg>FastAPI</span><span class="node"><svg><use href="#node"/></svg>Node.js</span><span class="bars"><svg><use href="#bars"/></svg>pandas</span><span class="leaf"><svg><use href="#leaf"/></svg>MongoDB</span><span class="terminal"><svg><use href="#terminal"/></svg>JavaScript</span><span class="spark"><svg><use href="#spark"/></svg>Machine learning</span></div></div></div>
 <button id="animate" title="Pause animations" aria-label="Pause animations"><svg><use href="#pause"/></svg></button></div></div>
-<section class="wrap work" id="work" aria-labelledby="work-title">
+<section class="wrap work focus-view" id="work" aria-labelledby="work-title">
 <div class="section-head"><h2 id="work-title">Projects<span>.</span></h2>
 <div class="filters" role="group" aria-label="Filter projects">
 <button data-filter="all" aria-pressed="true">All</button>
@@ -94,19 +106,23 @@
 <button data-filter="backend" aria-pressed="false">Backend</button>
 <button data-filter="web" aria-pressed="false">Web</button>
 <button data-filter="data" aria-pressed="false">Data</button>
-<button data-filter="live" aria-pressed="false">Live demos</button></div></div>
+<button data-filter="live" aria-pressed="false">Live demos</button></div>
+<div role="group" aria-label="Project layout" class="switcher">
+<button data-view="focus" title="Showcase view" aria-label="Showcase view" aria-pressed="true"><svg><use href="#showcase"/></svg></button>
+<button data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="false"><svg><use href="#grid"/></svg></button>
+</div></div>
 <div class="projects">
-<article data-type="ai" id="project-rag">
-<div class="cover rag" aria-hidden="true"><canvas id="wave"></canvas><div class="product"><svg viewBox="0 0 28 28"><path d="M3 13v3M8.5 8v12M14 3v22M19.5 9v10M25 12v4"/></svg>Neural Assistant</div><span class="product-caption">Offline multimodal search</span></div>
+<article data-type="ai" id="project-rag" style="--tone:#bf93ff" class="selected">
+<div class="cover rag" aria-hidden="true"><canvas id="wave"></canvas><i class="wave-halo"></i><div class="product"><svg viewBox="0 0 28 28"><path d="M3 13v3M8.5 8v12M14 3v22M19.5 9v10M25 12v4"/></svg>Neural Assistant</div><span class="product-caption">Offline multimodal search</span></div>
 <div class="project-info">
 <div class="meta"><span>AI / ML</span>Python, Vosk, Mistral</div>
 <h3><button data-open="rag">Offline Multimodal Assistant</button></h3>
 <p>Search documents and recordings, then ask questions without sending files to the cloud.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/offline-multimodal-rag-ai-assistant" target="_blank" rel="noopener" aria-label="GitHub source for Offline Multimodal Assistant"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="backend live" id="project-ledger">
-<div class="cover ledger" aria-hidden="true"><canvas id="currents"></canvas>
+<article data-type="backend live" id="project-ledger" style="--tone:#6deac7">
+<div class="cover ledger" aria-hidden="true"><canvas id="currents"></canvas><i class="payment-trace"></i>
 <div class="product"><i></i>LedgerLine</div>
 <div class="ledger-screen">
 <div class="screen-head">Transfer posted <span>Balanced</span></div>
@@ -117,73 +133,73 @@
 <div class="meta"><span>Backend</span>FastAPI, PostgreSQL, pytest</div>
 <h3><button data-open="ledger">LedgerLine</button></h3>
 <p>A double-entry ledger that keeps simulated transfers balanced through retries and concurrent requests.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/LedgerLine" target="_blank" rel="noopener" aria-label="GitHub source for LedgerLine"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 <a class="visit" href="https://ledgerline-ten-orpin.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of LedgerLine"><svg aria-hidden="true"><use href="#globe"/></svg>Live demo</a></div></div></article>
-<article data-type="web live" id="project-shop">
+<article data-type="web live" id="project-shop" style="--tone:#edcbae">
 <div class="cover shop" aria-hidden="true"><div class="shop-title">FORM <em>&amp;</em><br>FIELD</div><span>Everyday essentials</span><img src="field-sneaker.webp" alt="" loading="lazy" width="620" height="620"></div>
 <div class="project-info">
 <div class="meta"><span>Web</span>React, JavaScript, Bootstrap</div>
 <h3><button data-open="shop">Form &amp; Field</button></h3>
 <p>Compare two versions of a responsive storefront, browse products and try the cart in a demo checkout.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/form-field-storefront" target="_blank" rel="noopener" aria-label="GitHub source for Form &amp; Field"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 <a class="visit" href="https://form-field-storefront.recentbeaver16.chatgpt.site/" target="_blank" rel="noopener" aria-label="Live demo of Form &amp; Field"><svg aria-hidden="true"><use href="#globe"/></svg>Live demo</a></div></div></article>
-<article data-type="ai backend data" id="project-recon">
+<article data-type="ai backend data" id="project-recon" style="--tone:#6ebfff">
 <div class="cover recon" aria-hidden="true"><div class="product"><svg><use href="#lens"/></svg>ReconLens</div><div class="records"><div>Payments <b>₹ 12,500</b></div><div>Settlements <b>₹ 12,000</b></div><div>Difference <b>₹ 500</b></div></div><i></i></div>
 <div class="project-info">
 <div class="meta"><span>AI / Backend</span>Python, FastAPI, Mistral</div>
 <h3><button data-open="recon">ReconLens</button></h3>
 <p>Reconcile settlement records with explicit matching rules and use a local language model to explain discrepancies.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/ReconLens" target="_blank" rel="noopener" aria-label="GitHub source for ReconLens"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="data" id="project-market">
+<article data-type="data" id="project-market" style="--tone:#ff9474">
 <div class="cover market" aria-hidden="true"><div class="product"><svg viewBox="0 0 24 24"><path d="M4 21V13M12 21V4M20 21V8"/></svg>Time to first offer</div><div class="metrics"><div class="chart-title">Median wait for answered tasks</div><div id="market-art"></div><div class="legend">Synthetic marketplace data</div></div></div>
 <div class="project-info">
 <div class="meta"><span>Data</span>SQL, pandas, Excel</div>
 <h3><button data-open="market">Marketplace Analytics</button></h3>
 <p>See how the mix of services changes the no-offer rate across 480 simulated tasks in India and Canada.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/bharathprabha1/tree/main/Marketplace-Analytics/Time-to-First-Offer" target="_blank" rel="noopener" aria-label="GitHub source for Marketplace Analytics"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="web data" id="project-waste">
-<div class="cover waste" aria-hidden="true"><canvas id="map-art"></canvas><b class="map-badge"><i></i> Fleet overview</b><span class="map-stamp">Vijayawada &nbsp; / &nbsp; Simulation</span></div>
+<article data-type="web data" id="project-waste" style="--tone:#7fabff">
+<div class="cover waste" aria-hidden="true"><canvas id="map-art"></canvas><svg viewBox="0 0 600 324" class="dispatch" preserveAspectRatio="none"><g transform="translate(295 166) rotate(-18.33465)"><path d="M-236 125H-168V35H-32V-55H104V-10H172V35H240" stroke-dasharray="22 550" pathLength="572"/></g></svg><b class="map-badge"><i></i> Fleet overview</b><span class="map-stamp">Vijayawada &nbsp; / &nbsp; Simulation</span></div>
 <div class="project-info">
 <div class="meta"><span>Web / Data</span>React, Leaflet, JavaScript</div>
 <h3><button data-open="waste">Smart Waste Management</button></h3>
 <p>A simulation of waste collection in Vijayawada that maps bin levels and assigns the nearest available truck.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/mswip" target="_blank" rel="noopener" aria-label="GitHub source for Smart Waste Management"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="web backend" id="project-campus">
+<article data-type="web backend" id="project-campus" style="--tone:#fc90c1">
 <div class="cover campus" aria-hidden="true"><div class="product"><svg><use href="#users"/></svg>Campus Connect</div><div class="network"><span>Alumni</span><span>Students</span><span>Admin</span></div></div>
 <div class="project-info">
 <div class="meta"><span>Full stack</span>React, Express, MongoDB</div>
 <h3><button data-open="campus">Campus Connect</button></h3>
 <p>A campus placement portal where alumni post openings, students track applications and administrators verify accounts.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/Campus-Connect" target="_blank" rel="noopener" aria-label="GitHub source for Campus Connect"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="web" id="project-stay">
+<article data-type="web" id="project-stay" style="--tone:#a9a2ff">
 <div class="cover stay" aria-hidden="true"><div class="product">StaySync</div><span class="product-caption">Roommate matching</span><div class="dial"><strong>88%</strong><small>Match</small></div></div>
 <div class="project-info">
 <div class="meta"><span>Web</span>JavaScript, Firebase</div>
 <h3><button data-open="stay">StaySync</button></h3>
 <p>A hostel roommate matching prototype that scores shared preferences, from study habits to sleep schedules.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/StaySync-App" target="_blank" rel="noopener" aria-label="GitHub source for StaySync"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="backend data" id="project-urban">
+<article data-type="backend data" id="project-urban" style="--tone:#7be2b5">
 <div class="cover urban" aria-hidden="true"><div class="product"><svg><use href="#bars"/></svg>Bin levels</div><div class="bin-levels"><div style="--level:46%;--tone:#93edcd"><b>46%</b></div><div style="--level:52%;--tone:#93edcd"><b>52%</b></div><div style="--level:92%;--tone:#ffae76"><b>92%</b></div><div style="--level:23%;--tone:#93edcd"><b>23%</b></div><div style="--level:67%;--tone:#93edcd"><b>67%</b></div><div style="--level:84%;--tone:#ffae76"><b>84%</b></div><div style="--level:58%;--tone:#93edcd"><b>58%</b></div></div></div>
 <div class="project-info">
 <div class="meta"><span>Simulation</span>Flask, Python</div>
 <h3><button data-open="urban">Urban Waste Simulator</button></h3>
 <p>A Flask simulation of collection routes near Koppuravuru, with changing fill levels and pickup logs.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/Urban-Waste-Management-System-" target="_blank" rel="noopener" aria-label="GitHub source for Urban Waste Simulator"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-<article data-type="data" id="project-sql">
+<article data-type="data" id="project-sql" style="--tone:#df90ff">
 <div class="cover sql" aria-hidden="true"><div class="product"><svg><use href="#db"/></svg>SQL Lab</div><pre><i>SELECT</i> deptno, <strong>SUM</strong>(sal)
 <i>FROM</i> emp
 <i>GROUP BY</i> deptno
@@ -192,37 +208,131 @@
 <div class="meta"><span>Coursework</span>Oracle SQL, PL/SQL</div>
 <h3><button data-open="sql">SQL &amp; PL/SQL Lab</button></h3>
 <p>My Wipro DSE coursework on joins, grouped queries, subqueries and procedural SQL with sample employee records.</p>
-<div class="card-links"><span class="read" aria-hidden="true">View project <svg><use href="#plus"/></svg></span>
+<div class="card-links"><span class="read" aria-hidden="true">Explore <svg><use href="#plus"/></svg></span>
 <a href="https://github.com/bharathprabha1/WIPRO_DSE" target="_blank" rel="noopener" aria-label="GitHub source for SQL &amp; PL/SQL Lab"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
 </div></div></article>
-</div><div class="all-code"><a href="https://github.com/bharathprabha1?tab=repositories" target="_blank" rel="noopener" class="btn"><svg><use href="#github"/></svg>All repositories on GitHub</a></div></section>
-<section class="wrap section about" id="about" aria-labelledby="about-title">
-<h2 id="about-title">About me<span>.</span></h2>
-<div class="visual" aria-label="Interactive particle sculpture">
-<canvas id="knot" role="img" aria-label="A twisting knot of violet particles. Drag to rotate or use the arrow keys." tabindex="0"></canvas>
-<div class="art-controls"><button id="motion" title="Pause rotation" aria-label="Pause rotation"><svg viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg></button><span>Drag to rotate</span></div>
 </div>
-
-<div class="bio">
-<p>I like finding the question that could break a project. What happens if the document has no answer? What if the same transfer arrives twice?</p>
-<p>I’m studying Artificial Intelligence and Data Science at Vasireddy Venkatadri Institute of Technology (VVIT) and expect to graduate in 2027. My work spans local language models, API design and data analysis.</p>
-<dl><div><dt>AI &amp; retrieval</dt><dd>Sentence Transformers, scikit-learn, llama.cpp, Vosk</dd></div>
-<div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL, SQLAlchemy, pytest</dd></div>
-<div><dt>Data &amp; web</dt><dd>SQL, pandas, NumPy, JavaScript, React, Leaflet</dd></div></dl>
-</div>
-</section>
-<section class="wrap section experience" id="experience" aria-labelledby="career-title">
-<h2 id="career-title">Experience<br> &amp; awards<span>.</span></h2>
-<div class="cv">
-<div><div class="jobmark"><svg><use href="#briefcase"/></svg></div><small>August 2026</small><h3>MERN Stack Development Intern</h3><b>Emertxe Information Technologies · WSA</b><p>Contributed to HomelyHub, a property booking platform built with MongoDB, Express, React and Node.js.</p></div>
-<div><div class="jobmark"><svg><use href="#users"/></svg></div><small>January 2026 – Present</small><h3>Technical Head</h3><b>IUCEE Student Chapter · VVIT</b><p>I lead a 15-member technical team and mentor more than 10 student teams through design reviews, code reviews and workshops.</p></div>
-<div id="award"><div class="jobmark"><svg><use href="#cup"/></svg></div><small>EduAIthon 2026 · GITAM Bengaluru</small><h3>Runner-up &amp; Outstanding Project Award</h3><p>Our team built the offline multimodal assistant so people could ask questions about files on their own computer.</p></div>
+<div class="picker" role="group" aria-label="Choose a project">
+<button data-pick="rag" aria-pressed="true" aria-controls="project-rag" style="--tone:#bf93ff"><svg aria-hidden="true"><use href="#signal"/></svg><span>Neural Assistant</span></button>
+<button data-pick="ledger" aria-pressed="false" aria-controls="project-ledger" style="--tone:#6deac7"><svg aria-hidden="true"><use href="#scale"/></svg><span>LedgerLine</span></button>
+<button data-pick="shop" aria-pressed="false" aria-controls="project-shop" style="--tone:#edcbae"><svg aria-hidden="true"><use href="#shop"/></svg><span>Form &amp; Field</span></button>
+<button data-pick="recon" aria-pressed="false" aria-controls="project-recon" style="--tone:#6ebfff"><svg aria-hidden="true"><use href="#lens"/></svg><span>ReconLens</span></button>
+<button data-pick="market" aria-pressed="false" aria-controls="project-market" style="--tone:#ff9474"><svg aria-hidden="true"><use href="#bars"/></svg><span>Marketplace</span></button>
+<button data-pick="waste" aria-pressed="false" aria-controls="project-waste" style="--tone:#7fabff"><svg aria-hidden="true"><use href="#route"/></svg><span>Smart Waste</span></button>
+<button data-pick="campus" aria-pressed="false" aria-controls="project-campus" style="--tone:#fc90c1"><svg aria-hidden="true"><use href="#grad"/></svg><span>Campus Connect</span></button>
+<button data-pick="stay" aria-pressed="false" aria-controls="project-stay" style="--tone:#a9a2ff"><svg aria-hidden="true"><use href="#house"/></svg><span>StaySync</span></button>
+<button data-pick="urban" aria-pressed="false" aria-controls="project-urban" style="--tone:#7be2b5"><svg aria-hidden="true"><use href="#leaf"/></svg><span>Urban Simulator</span></button>
+<button data-pick="sql" aria-pressed="false" aria-controls="project-sql" style="--tone:#df90ff"><svg aria-hidden="true"><use href="#db"/></svg><span>SQL Lab</span></button></div>
+<div class="gallery-foot">
+<div class="cycle"><button type="button" id="autoplay" title="Pause slideshow" aria-label="Pause slideshow"><svg aria-hidden="true"><use href="#pause"/></svg></button><div class="timer"><i></i></div><span id="position">1 / 10</span></div>
+<a href="https://github.com/bharathprabha1?tab=repositories" target="_blank" rel="noopener"><svg><use href="#github"/></svg>All repositories</a>
 </div></section>
+<section class="about" id="about" aria-labelledby="about-title">
+<div class="wrap about-inner">
+<div class="story">
+<h2 id="about-title">About me<span>.</span></h2>
+<p class="lead">What if a document has no answer? What if the same transfer arrives twice?</p>
+<p>Those are the questions I like to build around. I’m studying Artificial Intelligence and Data Science at Vasireddy Venkatadri Institute of Technology (VVIT) and expect to graduate in 2027.</p>
+<div class="domains" role="group" aria-label="Explore my skills">
+<button data-skill="ai" aria-pressed="true">AI &amp; retrieval</button>
+<button data-skill="backend" aria-pressed="false">Backend</button>
+<button data-skill="data" aria-pressed="false">Data &amp; web</button>
+</div>
+<div class="skill-copy" aria-live="polite">
+<section data-domain="ai">
+<p>I use embeddings to find relevant passages, then run the language model on the same laptop as the documents.</p>
+<ul><li>Sentence Transformers</li><li>scikit-learn</li><li>llama.cpp</li><li>Vosk</li></ul>
+<button class="example-link" data-open="rag"><svg><use href="#signal"/></svg>Offline Multimodal Assistant<svg><use href="#plus"/></svg></button>
+</section>
+<section data-domain="backend" hidden>
+<p>I design APIs around what can go wrong, then test retries and competing requests against a real database.</p>
+<ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>pytest</li></ul>
+<button class="example-link" data-open="ledger"><svg><use href="#scale"/></svg>LedgerLine<svg><use href="#plus"/></svg></button>
+</section>
+<section data-domain="data" hidden>
+<p>I check results across SQL and Python, then build interactive charts so people can test how the assumptions change the answer.</p>
+<ul><li>SQL</li><li>pandas</li><li>NumPy</li><li>JavaScript</li><li>React</li><li>Leaflet</li></ul>
+<button class="example-link" data-open="market"><svg><use href="#bars"/></svg>Marketplace Analytics<svg><use href="#plus"/></svg></button>
+</section>
+</div></div>
+<div class="instrument" data-shape="ai">
+<div class="shape-art">
+<div class="azimuth" aria-hidden="true"></div>
+<canvas id="knot" role="img" aria-label="A 3D knot made of particles. Drag to rotate or use the arrow keys." tabindex="0"></canvas>
+</div>
+<div class="art-controls"><button id="motion" title="Pause rotation" aria-label="Pause rotation"><svg viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg></button><span>Drag to rotate</span></div>
+</div></div></section>
+<section class="wrap milestones" id="experience" aria-labelledby="career-title">
+<h2 id="career-title">Experience <span class="and">&amp;</span> awards<span>.</span></h2>
+<div class="journey">
+<div class="honour" id="award">
+<div class="award-art"><canvas id="embers" aria-hidden="true"></canvas><svg class="prize" viewBox="0 0 540 302" aria-hidden="true">
+<defs>
+  <linearGradient id="metal"><stop stop-color="#9d4a08"/><stop offset=".058" stop-color="#ffb93c"/><stop offset=".16" stop-color="#ffdc81"/><stop offset=".262" stop-color="#fffbcc"/><stop offset=".38" stop-color="#f9b031"/><stop offset=".62" stop-color="#b05c08"/><stop offset=".76" stop-color="#ee9425"/><stop offset=".91" stop-color="#fff0a4"/><stop offset="1" stop-color="#b47112"/></linearGradient>
+  <linearGradient id="goldDark" x1="0" x2=".9" y1="0" y2=".9"><stop stop-color="#fff0b1"/><stop offset=".45" stop-color="#d87a0d"/><stop offset=".68" stop-color="#8e4103"/><stop offset=".95" stop-color="#ffd464"/></linearGradient>
+  <linearGradient id="goldEdge" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#fff5c2"/><stop offset=".48" stop-color="#efae30"/><stop offset=".6" stop-color="#944205"/><stop offset="1" stop-color="#ffdc76"/></linearGradient>
+  <linearGradient id="footing"><stop stop-color="#2a1d28"/><stop offset=".17" stop-color="#504557"/><stop offset=".46" stop-color="#251d2d"/><stop offset=".8" stop-color="#120e1d"/><stop offset="1" stop-color="#594336"/></linearGradient>
+  <linearGradient id="polish"><stop stop-color="#fff9d0" stop-opacity="0"/><stop offset=".46" stop-color="#fffbce" stop-opacity=".72"/><stop offset=".8" stop-color="white" stop-opacity="0"/></linearGradient>
+  <path id="bowl" d="M190 61Q194 164 260 181H280Q346 164 350 61Z"/>
+  <clipPath id="bowlMask"><use href="#bowl"/></clipPath>
+  <g id="grip" fill="none" stroke-width="13"><path d="M204 98Q198 68 170 75C127 86 184 153 229 152" stroke="url(#goldDark)"/><path d="M204 98Q198 68 170 75C127 86 184 153 229 152" stroke="url(#metal)" stroke-width="8"/><path d="M204 97Q198 68 170 72C124 84 184 152 229 149" stroke="#ffdf89" stroke-width="1.8"/></g>
+  <g id="cutstar"><path d="M270 84L279 102L299 105L284 119L288 139L270 129L252 139L256 119L241 105L261 102Z" fill="url(#goldEdge)" stroke="#ffe69b" stroke-width="2"/>
+  <path d="M270 84V113L261 102ZM270 113L299 105L284 119ZM270 113L288 139L270 129ZM270 113L252 139L256 119ZM270 113L241 105L261 102Z" fill="#944d08" fill-opacity=".65"/></g>
+</defs>
+<ellipse cx="270" cy="275" rx="175" ry="14" fill="#0e051d" opacity=".4"/>
+<g class="wreath" fill="url(#goldEdge)" opacity=".8"><g id="sprig"><path d="M192 254Q91 202 102 111Q85 213 192 254" fill="#d5a256"/><g transform="translate(193.00 254.00) rotate(-55.0) scale(0.69)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(179.62 244.17) rotate(-49.0) scale(0.81)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(166.46 233.23) rotate(-43.0) scale(0.92)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(153.75 221.39) rotate(-37.0) scale(1.00)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(141.70 208.87) rotate(-31.0) scale(1.05)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(130.51 195.89) rotate(-25.0) scale(1.07)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(120.37 182.69) rotate(-19.0) scale(1.05)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(111.45 169.51) rotate(-13.0) scale(0.99)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(103.88 156.60) rotate(-7.0) scale(0.90)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g><g transform="translate(97.78 144.20) rotate(-1.0) scale(0.79)"><path d="M0 0Q-22-6-21-23Q-5-21 0 0Z"/><path d="M1 -3Q3-24 15-26Q17-13 1-3Z"/></g></g><use href="#sprig" transform="translate(540 0) scale(-1 1)"/></g>
+<g class="cup-body"><use href="#grip"/><use href="#grip" transform="translate(540 0) scale(-1 1)"/>
+<path d="M246 167 C276 195 249 214 227 220L227 226H313V220C291 214 264 195 294 167Z" fill="url(#metal)"/>
+<ellipse cx="270" cy="186" rx="20" ry="6" fill="url(#metal)" stroke="#ffdf7c" stroke-width="1"/>
+<use href="#bowl" fill="url(#metal)"/>
+<path d="M195 101Q227 183 329 132Q303 181 269 181Q216 172 195 101" fill="#9d4402" fill-opacity=".28"/>
+<path d="M208 69Q210 134 246 163Q222 129 222 70Z" fill="#fff9d0" opacity=".42"/>
+<use href="#cutstar"/>
+<g clip-path="url(#bowlMask)"><path class="shine" d="M89 37H168L100 177H16Z" fill="url(#polish)"/></g>
+<rect x="185" y="53" width="170" height="15" rx="7" fill="url(#metal)"/>
+<ellipse cx="270" cy="55" rx="84" ry="5.7" fill="url(#goldDark)" stroke="#ffe990" stroke-width="2"/>
+<path d="M228 221H312L326 233H214Z" fill="url(#metal)"/><rect x="211" y="230" height="8" width="118" rx="3" fill="url(#goldEdge)"/>
+<rect x="204" y="237" width="132" height="34" rx="5" fill="url(#footing)" stroke="#b58244" stroke-width="1"/>
+<rect x="224" y="242" width="92" height="23" rx="2" fill="url(#metal)"/>
+<text x="270" y="259" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="15" fill="#4e2506" letter-spacing="3">2026</text>
+<rect x="195" y="269" width="150" height="7" rx="3" fill="url(#goldEdge)"/>
+<g transform="translate(205 55) scale(1)"><path class="glint" fill="#fffbd6" style="animation-delay:-0s" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20"/></g><g transform="translate(330 121) scale(0.7)"><path class="glint" fill="#fffbd6" style="animation-delay:-0.7s" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20"/></g><g transform="translate(286 196) scale(0.6)"><path class="glint" fill="#fffbd6" style="animation-delay:-1.4s" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20"/></g><g transform="translate(171 78) scale(0.53)"><path class="glint" fill="#fffbd6" style="animation-delay:-2.0999999999999996s" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20"/></g><g transform="translate(325 237) scale(0.73)"><path class="glint" fill="#fffbd6" style="animation-delay:-2.8s" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20"/></g></g></svg></div>
+<div class="award-copy">
+<small>EduAIthon 2026 · GITAM Bengaluru</small>
+<h3>Runner-up &amp; Outstanding Project Award</h3>
+<p>Our team built an offline assistant that answers questions about documents and recordings on a laptop.</p>
+<button class="example-link" data-open="rag"><svg><use href="#cup"/></svg>Explore the winning project<svg><use href="#plus"/></svg></button>
+</div></div>
+<div class="pathway">
+<div class="thread" aria-hidden="true"><i></i></div>
+<div class="stop">
+<i class="node-icon"><svg><use href="#briefcase"/></svg></i>
+<small>August 2026</small><h3>MERN Stack Development Intern</h3>
+<b>Emertxe Information Technologies · WSA</b>
+<p>I contributed to HomelyHub, a property booking platform built with MongoDB, Express, React and Node.js.</p>
+</div>
+<div class="stop">
+<i class="node-icon"><svg><use href="#users"/></svg></i>
+<small>January 2026 – Present</small><h3>Technical Head</h3>
+<b>IUCEE Student Chapter · VVIT</b>
+<p>I lead the technical team and mentor students through design reviews, code reviews and workshops.</p>
+<div class="impact"><div><strong data-total="15">15</strong>team members</div><div><strong data-total="10" data-suffix="+">10+</strong>teams mentored</div></div>
+</div>
+<div class="stop">
+<i class="node-icon"><svg><use href="#grad"/></svg></i>
+<small>2024 – 2027 · Expected</small><h3>B.Tech in AI &amp; Data Science</h3>
+<b>Vasireddy Venkatadri Institute of Technology</b>
+<p>After a diploma in Computer Engineering at Guntur Engineering College, I moved into AI and data science at VVIT.</p>
+</div></div></div></section>
 </main>
-<footer id="contact"><div class="wrap">
-<div class="status"><i></i>Open to internships and graduate roles</div>
-<h2>Let’s talk<span>.</span></h2>
+<footer id="contact" aria-labelledby="talk-title">
+<canvas id="horizon" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="outreach"><div class="status"><i></i>Open to internships and graduate roles</div>
+<h2 id="talk-title">Let’s <span>talk.</span></h2>
 <div class="contactrow"><a id="email" href="mailto:bharathprabhamedikonda@gmail.com">bharathprabhamedikonda@gmail.com</a><button id="copyEmail" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span></div>
-<div class="foot"><span><svg><use href="#pin"/></svg>Andhra Pradesh, India</span><a href="https://github.com/bharathprabha1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bharath-babu-medikonda/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></div></div></footer>
+<div class="destinations"><a href="https://github.com/bharathprabha1" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/bharath-babu-medikonda/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="Bharath_Medikonda_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg>Résumé</a></div></div>
+<div class="foot"><span><svg><use href="#pin"/></svg>Andhra Pradesh, India</span><span><svg><use href="#clock"/></svg><time id="india-time">IST</time></span><a href="#top">Back to top</a></div>
+</div></footer>
 <dialog id="details" aria-labelledby="case-name"><div class="case-header"><span id="case-type"></span><button id="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="case-body"></div></dialog>
 </body></html>
